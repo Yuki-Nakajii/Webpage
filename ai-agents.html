@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI秘書の作り方 — yuki_nakajii</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <a class="site-title" href="index.html">yuki_nakajii</a>
+      <nav>
+        <a href="index.html">home</a>
+        <a href="ai-agents.html" class="active">memo</a>
+      </nav>
+    </div>
+  </header>
+  <div class="kasane-bar"></div>
+
+  <main>
+    <div class="container">
+
+      <div class="page-header">
+        <span class="label">memo</span>
+        <h1>AI秘書の作り方</h1>
+        <p class="subtitle">私の個人PCの場合</p>
+        <p class="subtitle">使用する主なツール：Microsoft 365 Copilot、GitHub Copilot、VBA（Office内蔵）</p>
+        <p class="subtitle" style="margin-top:0.4rem">
+          <span class="tag">Copilot</span>
+          <span class="tag">GitHub Copilot</span>
+          <span class="tag">VBA</span>
+        </p>
+      </div>
+
+      <p style="margin: 2.4rem 0 2rem; color: var(--muted); line-height: 1.75; font-size: 0.95rem;">
+        忙しい日々の中で、人間がテクノロジーから一旦距離を置いて、思考する余白時間を確保できることを願って、個々人の時間早出のツールとしてのAIの活用方法を記すものである点を付記しておきたい。
+      </p>
+
+      <section class="memo-section">
+        <h2>全体図</h2>
+        <div class="diagram-frame">
+          <pre class="mermaid">
+flowchart TD
+
+    A[Copilot 活用ページ&lt;br&gt;全体構成]
+
+    subgraph B[Microsoft 365 Copilot]
+        direction TB
+        B1[導入手順&lt;br&gt;PC / iPhone アプリ&lt;br&gt;同期・連携]
+        B2[主な機能&lt;br&gt;画像・ファイル添付&lt;br&gt;Office連携&lt;br&gt;要約・翻訳・スケジュール]
+        B3[使い方の工夫&lt;br&gt;前提付与&lt;br&gt;プロンプト例&lt;br&gt;モード選択]
+        B4[注意点&lt;br&gt;再現性&lt;br&gt;エラー&lt;br&gt;テキスト量制限]
+      B1 --> B2 --> B3 --> B4
+    end
+
+    subgraph C[GitHub Copilot]
+        direction TB
+        C1[導入手順&lt;br&gt;GitHubアカウント&lt;br&gt;個人プラン]
+        C2[特徴&lt;br&gt;複数モデル&lt;br&gt;Webチャット&lt;br&gt;VS Code拡張]
+        C3[注意点&lt;br&gt;学習データ設定]
+      C1 --> C2 --> C3
+    end
+
+    subgraph D[VBAで自動化]
+        direction TB
+        D1[VBAの役割&lt;br&gt;Office自動化]
+        D2[Copilotへの依頼例&lt;br&gt;読みやすいVBAコード]
+        D3[PowerPoint自動作成例&lt;br&gt;10枚スライド&lt;br&gt;図形挿入&lt;br&gt;ヘッダー設定]
+        D4[エラー修正&lt;br&gt;メッセージを再入力]
+      D1 --> D2 --> D3 --> D4
+    end
+
+    A --> B
+    A --> C
+    A --> D
+
+    classDef root fill:#f6f7ec,stroke:#6f9b57,stroke-width:2px,color:#2f3424;
+    classDef ms fill:#e8eed9,stroke:#6f9b57,stroke-width:1.5px,color:#2f3424;
+    classDef gh fill:#f2e3ea,stroke:#c88aa5,stroke-width:1.5px,color:#3d2f38;
+    classDef vba fill:#f6ebc9,stroke:#d8b14b,stroke-width:1.5px,color:#43351f;
+
+    class A root;
+    class B,B1,B2,B3,B4 ms;
+    class C,C1,C2,C3 gh;
+    class D,D1,D2,D3,D4 vba;
+          </pre>
+        </div>
+      </section>
+
+      <!-- 1. Microsoft 365 Copilot -->
+      <section class="memo-section">
+        <h2>その1 Microsoft 365 Copilot</h2>
+        <p>
+          <strong>Microsoft 365 Personal</strong>を契約すると、<strong>Microsoft 365 Copilot</strong>が利用できます。
+        </p>
+
+        <h3>導入手順</h3>
+        <ul>
+          <li>PCで<strong>Microsoft Copilot</strong>アプリをダウンロードし、<strong>Microsoft アカウント</strong>でサインインする</li>
+          <li>iPhoneでも<strong>Microsoft Copilot</strong>アプリをダウンロードし、同じMicrosoftアカウントでサインインする</li>
+          <li>PCとiPhoneのCopilotは同期され、連携して動作する</li>
+          <li>Copilotには画像やファイルを貼り付けられ、<strong>Word、Excel、PowerPoint</strong>などのOffice製品との相性が良い</li>
+          <li>ファイル作成や要約、翻訳、スケジュール作成などを依頼できる</li>
+          <li>WordやOutlookの画面上にもCopilotのアイコンが表示され、直接指示できる機能がある</li>
+        </ul>
+        <p class="link-row">
+          ダウンロード先リンク：
+          <a href="https://apps.microsoft.com/detail/9NHT9RB2F4HD" target="_blank" rel="noopener">Windows（Microsoft Store）</a> /
+          <a href="https://apps.apple.com/jp/app/microsoft-copilot/id6472538445" target="_blank" rel="noopener">Mac（App Store）</a> /
+          <a href="https://apps.apple.com/jp/app/microsoft-copilot/id6472538445" target="_blank" rel="noopener">iPhone（App Store）</a>
+        </p>
+
+        <h3>私の使い方</h3>
+        <ul>
+          <li>法人向けの「エージェント」機能（特定業務に特化したAI秘書）に相当する機能は個人向けに同等の形で提供されていないため、<strong>質問時に前提（性格や役割）を与える</strong>ことで代替している</li>
+        </ul>
+
+        <h3>入力例（プロンプト）</h3>
+        <div class="callout copyable">
+          <div class="prompt-item">
+            <div class="prompt-head">
+              <span class="prompt-label">機能確認</span>
+              <button class="copy-btn copy-inline" aria-label="機能確認をコピー">コピー</button>
+            </div>
+            <p class="prompt-text" data-copy-text>あなたはどんなことができますか？</p>
+          </div>
+
+          <div class="prompt-item">
+            <div class="prompt-head">
+              <span class="prompt-label">前提付与</span>
+              <button class="copy-btn copy-inline" aria-label="前提付与をコピー">コピー</button>
+            </div>
+            <p class="prompt-text" data-copy-text>あなたは法律の専門家です。日本法を基本にしますが、主要国の法律にも精通しています。</p>
+          </div>
+
+          <div class="prompt-item">
+            <div class="prompt-head">
+              <span class="prompt-label">プロンプト作成支援</span>
+              <button class="copy-btn copy-inline" aria-label="プロンプト作成支援をコピー">コピー</button>
+            </div>
+            <p class="prompt-text" data-copy-text>私は子供の脳の発達について、言語習得のプロセスを技術的・専門的に知りたい。より良い回答が得られるよう、プロンプト案を作成してください。</p>
+          </div>
+
+          <div class="prompt-item">
+            <div class="prompt-head">
+              <span class="prompt-label">ファイル作成依頼</span>
+              <button class="copy-btn copy-inline" aria-label="ファイル作成依頼をコピー">コピー</button>
+            </div>
+            <p class="prompt-text" data-copy-text>『ABC』というタイトルのWordファイルを作ってください。</p>
+          </div>
+
+          <div class="prompt-item">
+            <div class="prompt-head">
+              <span class="prompt-label">形式変換</span>
+              <button class="copy-btn copy-inline" aria-label="形式変換をコピー">コピー</button>
+            </div>
+            <p class="prompt-text" data-copy-text>添付したWordファイルをPDFにしてください。</p>
+          </div>
+        </div>
+
+        <h3>モード</h3>
+        <ul>
+          <li><strong>Smart</strong>やThink Deeperなど、応答モードを選べる場合がある</li>
+        </ul>
+
+        <h3>注意点</h3>
+        <ul class="compact-list">
+          <li>再現性が低い場合がある</li>
+          <li>ファイル作成依頼がエラーになることがある</li>
+          <li>Excelの自動作成に失敗する場合は、「<strong>コンマ区切りのテキストファイルにして</strong>」と依頼すると扱いやすい</li>
+          <li>テキスト量に制限がある。回答が途中で途切れたら「続きをお願いします」と依頼する。省略されることが多ければ「完全版を出力してください」と指示する</li>
+          <li>Copilotは<strong>OpenAIのGPTをベースにしていると言われている</strong></li>
+        </ul>
+      </section>
+
+      <!-- 2. GitHub Copilot -->
+      <section class="memo-section">
+        <h2>その2 GitHub Copilot</h2>
+        <p>
+          プログラミング経験がない人でも高性能なAIを利用できます。複数のAIモデルを選択して使える点が特徴です。
+        </p>
+
+        <h3>導入手順</h3>
+        <ul>
+          <li>GitHubでアカウントを作成し、個人プランを契約する</li>
+          <li>GitHubのウェブインターフェースでチャットのように使える</li>
+          <li>iPhone向けアプリやモバイル対応のインターフェースも利用可能</li>
+          <li>プログラミングに特化しているが、汎用モデル（例：GPT-5.4など）を選べば一般的な質問にも対応する</li>
+          <li>コード作成は<strong>Visual Studio Code</strong>の拡張機能として使うことが多い。VBAコードも生成可能で、生成したコードをExcelの開発タブに貼り付けて利用できる</li>
+        </ul>
+
+        <h3>注意点</h3>
+        <ul class="compact-list">
+          <li><strong>学習データの利用可否設定</strong>を必ず確認する</li>
+          <li>自分の入力したプロンプトを学習データとして提供したくない場合は、アカウント設定でオプトアウトする</li>
+        </ul>
+      </section>
+
+      <section class="memo-section">
+        <h2>VBAで自動化する</h2>
+        <p>
+          Office製品を手作業で作成している人におすすめなのが、<strong>VBA（Visual Basic for Applications）</strong>を使った自動化です。
+          Copilotにコードを書いてもらえば、何度でも修正可能な自動化が実現できます。
+        </p>
+
+        <h3>依頼例（Copilotへの指示）</h3>
+        <div class="callout copyable">
+          <button class="copy-btn" aria-label="コピー">コピー</button>
+          あなたはMicrosoft Office製品に内蔵されるVBAを得意としています。回答では<strong>読みやすいVBAコード</strong>を第一選択肢として提示してください。複雑な処理よりも非エンジニアが理解できるコードを優先してください。
+        </div>
+
+        <div class="callout copyable">
+          <div class="prompt-head">
+            <span class="prompt-label">Powerpoint VBAを描いて欲しい</span>
+            <button class="copy-btn copy-inline" aria-label="要件例をコピー">コピー</button>
+          </div>
+          <p class="prompt-text" data-copy-text>あなたはMicrosoft Office製品に内蔵されるVBAを得意としています。回答では読みやすいVBAコードを第一選択肢として提示してください。複雑な処理よりも非エンジニアが理解できるコードを優先してください。
+Powerpoint VBAを描いて欲しい
+ファイル名「法の支配」、保存場所はマイドキュメント、スライド10枚、各スライドに丸・三角・四角・円錐を埋め込む、ヘッダーにCONFIDENTIALを入れる</p>
+        </div>
+
+        <h3>PowerPoint自動作成の例</h3>
+        <ul>
+          <li>手順：PowerPointを開き、［開発］タブ → Visual Basic を開く → 標準モジュールを挿入 → Copilotが生成したコードを貼り付けて実行する</li>
+          <li>エラーが出たら、エラーメッセージをそのままCopilotに入力して修正コードを依頼する。ページ番号などの追加修正も同様に依頼する</li>
+        </ul>
+      </section>
+
+      <section class="memo-section">
+        <h2>免責事項</h2>
+        <p>
+          本ページの内容は個人の利用経験と調査に基づく参考情報であり、正確性・完全性・最新性を保証するものではありません。実際の利用や契約、設定変更は各公式情報をご確認のうえ、ご自身の判断で行ってください。
+        </p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; Yukiko Nakajima &nbsp;·&nbsp; 随時更新中
+    </div>
+  </footer>
+
+  <script>
+    const isMobileLite = window.matchMedia('(max-width: 680px)').matches;
+
+    if (isMobileLite) {
+      const diagramFrame = document.querySelector('.diagram-frame');
+      const mermaidBlock = diagramFrame ? diagramFrame.querySelector('.mermaid') : null;
+
+      if (diagramFrame && mermaidBlock) {
+        mermaidBlock.style.display = 'none';
+
+        const note = document.createElement('p');
+        note.className = 'diagram-lite-note';
+        note.textContent = 'スマホ表示では軽量化のため、全体図を簡略表示しています。';
+
+        const list = document.createElement('ul');
+        list.className = 'diagram-lite-list';
+        list.innerHTML = [
+          '<li>Microsoft 365 Copilot: 導入手順 / 主な機能 / 使い方の工夫 / 注意点</li>',
+          '<li>GitHub Copilot: 導入手順 / 特徴 / 注意点</li>',
+          '<li>VBAで自動化: VBAの役割 / 依頼例 / 自動作成例 / エラー修正</li>'
+        ].join('');
+
+        diagramFrame.append(note, list);
+      }
+    } else {
+      window.mermaid = {
+        startOnLoad: true,
+        theme: 'base',
+        flowchart: { useMaxWidth: true }
+      };
+
+      const mermaidScript = document.createElement('script');
+      mermaidScript.src = 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js';
+      mermaidScript.async = true;
+      document.body.appendChild(mermaidScript);
+    }
+  </script>
+  <script>
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const promptItem = btn.closest('.prompt-item');
+        let text = '';
+
+        if (promptItem) {
+          text = promptItem.querySelector('[data-copy-text]').innerText.trim();
+        } else {
+          const callout = btn.closest('.callout');
+          const clone = callout.cloneNode(true);
+          clone.querySelectorAll('.copy-btn').forEach(button => button.remove());
+          text = clone.innerText.trim();
+        }
+
+        navigator.clipboard.writeText(text).then(() => {
+          btn.textContent = '✓ コピーしました';
+          setTimeout(() => btn.textContent = 'コピー', 2000);
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
