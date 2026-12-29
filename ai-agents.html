@@ -30,6 +30,7 @@
         <p class="subtitle">使用する主なツール：Microsoft 365 Copilot、GitHub Copilot、VBA（Office内蔵）</p>
         <p class="subtitle" style="margin-top:0.4rem">
           <span class="tag">Copilot</span>
+          <span class="tag">Claude</span>
           <span class="tag">GitHub Copilot</span>
           <span class="tag">VBA</span>
         </p>
@@ -177,9 +178,76 @@ flowchart TD
         </ul>
       </section>
 
-      <!-- 2. GitHub Copilot -->
+      <!-- 2. Claude -->
       <section class="memo-section">
-        <h2>その2 GitHub Copilot</h2>
+        <h2>その2 Claude</h2>
+        <p>
+          <strong>Claude</strong>は個人でも利用できます（法人利用でなくてもよい）。見た目は<strong>Microsoft 365 Copilot</strong>に近く、チャット機能をCopilotで使っている場合は、その上位互換と考えられます。
+        </p>
+
+        <h3>導入手順</h3>
+        <ul>
+          <li>Claudeのサイトまたはアプリからアカウントを作成してサインインする</li>
+          <li>無料版でもチャットが使える。ただし利用上限にすぐ達するため、<strong>無料版はトライアルレベル</strong>である</li>
+          <li>まず無料版を試し、自動化を進めたい場合や高性能なモデルを使いたい場合に有料版を検討する（料金・上限・利用できるモデルは公式情報を確認）</li>
+          <li>チャットは<strong>「やり方を教えてくれる」</strong>、<strong>Claude Code</strong>は<strong>「ファイルを開いて作業してくれる」</strong>という違いがある（Claude Codeは有料プランが必要。詳細は公式情報を確認）</li>
+        </ul>
+        <p class="link-row">
+          利用先リンク：
+          <a href="https://claude.ai/" target="_blank" rel="noopener">Web（Claude）</a>
+        </p>
+
+        <h3>私の使い方</h3>
+        <ul>
+          <li><strong>論文の検索</strong>に使用している</li>
+        </ul>
+
+        <h3>入力例（プロンプト）</h3>
+        <div class="callout copyable">
+          <div class="prompt-item">
+            <div class="prompt-head">
+              <span class="prompt-label">機能確認</span>
+              <button class="copy-btn copy-inline" aria-label="機能確認をコピー">コピー</button>
+            </div>
+            <p class="prompt-text" data-copy-text>あなたはどんなことができますか？</p>
+          </div>
+
+          <div class="prompt-item">
+            <div class="prompt-head">
+              <span class="prompt-label">プロンプト作成支援</span>
+              <button class="copy-btn copy-inline" aria-label="プロンプト作成支援をコピー">コピー</button>
+            </div>
+            <p class="prompt-text" data-copy-text>キャロル・ギリガンとジェイン・オースティンをつなぐ可能性のある論文を探したいです。より良い回答が得られるよう、プロンプト案を作成してください。</p>
+          </div>
+
+          <div class="prompt-item">
+            <div class="prompt-head">
+              <span class="prompt-label">前提付与</span>
+              <button class="copy-btn copy-inline" aria-label="前提付与をコピー">コピー</button>
+            </div>
+            <p class="prompt-text" data-copy-text>あなたは文学研究と倫理学・心理学の学際研究に詳しい研究支援者です。実在が確認できない論文は挙げず、不確かな場合は「不確か」と明記してください。</p>
+          </div>
+
+          <div class="prompt-item">
+            <div class="prompt-head">
+              <span class="prompt-label">論文検索</span>
+              <button class="copy-btn copy-inline" aria-label="論文検索をコピー">コピー</button>
+            </div>
+            <p class="prompt-text" data-copy-text>キャロル・ギリガンのケアの倫理とジェイン・オースティンの作品をつなぐ論点を扱った論文を探してください。著者・タイトル・発表年・掲載誌・要点を表にまとめ、日本語と英語の両方で検索してください。</p>
+          </div>
+        </div>
+
+        <h3>注意点</h3>
+        <ul class="compact-list">
+          <li>Claudeで<strong>何ができるか</strong>に焦点を当てた回答になりやすい。Microsoft Office製品でベストな選択肢が提示されるとは限らない</li>
+          <li>論文の検索結果は、書誌情報（著者・題名・掲載誌・年）が実在するか<strong>必ず原典で確認する</strong></li>
+          <li>学習に使われたくない場合は、設定の「<strong>プライバシー</strong>」でオプトアウトできる</li>
+        </ul>
+      </section>
+
+      <!-- 3. GitHub Copilot -->
+      <section class="memo-section">
+        <h2>その3 GitHub Copilot</h2>
         <p>
           プログラミング経験がない人でも高性能なAIを利用できます。複数のAIモデルを選択して使える点が特徴です。
         </p>
