@@ -45,7 +45,7 @@
         <summary><h2>全体図</h2></summary>
         <div class="diagram-frame">
           <pre class="mermaid">
-flowchart TD
+flowchart LR
 
     A[AI秘書の作り方&lt;br&gt;全体構成]
 
@@ -54,6 +54,7 @@ flowchart TD
         G1[その1 Microsoft 365 Copilot&lt;br&gt;Office連携・要約・翻訳&lt;br&gt;前提付与で秘書化]
         G2[その2 Claude&lt;br&gt;論文の検索&lt;br&gt;無料版はトライアル&lt;br&gt;プライバシー設定]
         G3[その3 GitHub Copilot&lt;br&gt;複数モデルを選択&lt;br&gt;VBAコード生成&lt;br&gt;学習データ設定]
+      G1 ~~~ G2 ~~~ G3
     end
 
     subgraph V[生成AIの利用方法：VBAで自動化]
@@ -261,8 +262,8 @@ flowchart TD
         </ul>
       </details>
 
-      <section class="memo-section">
-        <h2>VBAで自動化する</h2>
+      <details class="memo-section" id="vba">
+        <summary><h2>VBAで自動化する</h2></summary>
         <p>
           Office製品を手作業で作成している人におすすめなのが、<strong>VBA（Visual Basic for Applications）</strong>を使った自動化です。
           Copilotにコードを書いてもらえば、何度でも修正可能な自動化が実現できます。
@@ -289,7 +290,7 @@ Powerpoint VBAを描いて欲しい
           <li>手順：PowerPointを開き、［開発］タブ → Visual Basic を開く → 標準モジュールを挿入 → Copilotが生成したコードを貼り付けて実行する</li>
           <li>エラーが出たら、エラーメッセージをそのままCopilotに入力して修正コードを依頼する。ページ番号などの追加修正も同様に依頼する</li>
         </ul>
-      </section>
+      </details>
 
       <section class="memo-section">
         <h2>免責事項</h2>
