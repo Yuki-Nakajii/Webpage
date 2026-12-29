@@ -15,18 +15,21 @@ if (isMobileLite) {
     const list = document.createElement('ul');
     list.className = 'diagram-lite-list';
     list.innerHTML = [
-      '<li>Microsoft 365 Copilot: 導入手順 / 主な機能 / 使い方の工夫 / 注意点</li>',
-      '<li>GitHub Copilot: 導入手順 / 特徴 / 注意点</li>',
-      '<li>VBAで自動化: VBAの役割 / 依頼例 / 自動作成例 / エラー修正</li>'
+      '<li>生成AI: Microsoft 365 Copilot / Claude / GitHub Copilot</li>',
+      '<li>生成AIの利用方法：VBAで自動化（VBAの役割 / 依頼例 / 自動作成例 / エラー修正）</li>'
     ].join('');
 
     diagramFrame.append(note, list);
   }
 } else {
-  window.mermaid = {
-    startOnLoad: true,
-    theme: 'base',
-    flowchart: { useMaxWidth: true }
+  // 閉じた<details>内では描画サイズが崩れるため、初めて開いた時に描画する
+  const overview = document.getElementById('overview');
+  let rendered = false;
+
+  const renderDiagram = () => {
+    if (rendered || !window.mermaid || !overview.open) return;
+    rendered = true;
+    window.mermaid.run({ querySelector: '.mermaid' });
   };
 
   // バージョンを固定し、SRI（整合性検証）を付与してCDN改ざんのリスクを低減
@@ -35,7 +38,17 @@ if (isMobileLite) {
   mermaidScript.integrity = 'sha384-EOXBFmc3gx5mb+vn0vPvvGqACToJD24hhacX5Yx+8NUUQrHIle/Qi5Bg9o3zKwW2';
   mermaidScript.crossOrigin = 'anonymous';
   mermaidScript.async = true;
+  mermaidScript.onload = () => {
+    window.mermaid.initialize({
+      startOnLoad: false,
+      theme: 'base',
+      flowchart: { useMaxWidth: true }
+    });
+    renderDiagram();
+  };
   document.body.appendChild(mermaidScript);
+
+  overview.addEventListener('toggle', renderDiagram);
 }
 
 // ===== プロンプト例のコピー機能 =====

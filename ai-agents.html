@@ -27,7 +27,7 @@
         <span class="label">memo</span>
         <h1>AI秘書の作り方</h1>
         <p class="subtitle">私の個人PCの場合</p>
-        <p class="subtitle">使用する主なツール：Microsoft 365 Copilot、GitHub Copilot、VBA（Office内蔵）</p>
+        <p class="subtitle">使用する主なツール：Microsoft 365 Copilot、Claude、GitHub Copilot、VBA（Office内蔵）</p>
         <p class="subtitle" style="margin-top:0.4rem">
           <span class="tag">Copilot</span>
           <span class="tag">Claude</span>
@@ -41,60 +41,48 @@
         忙しい日々の中で、人間がテクノロジーから一旦距離を置いて、思考する余白時間を確保できることを願って、個々人の時間創出のツールとしてのAIの活用方法を記すものです
       </p>
 
-      <section class="memo-section">
-        <h2>全体図</h2>
+      <details class="memo-section" id="overview">
+        <summary><h2>全体図</h2></summary>
         <div class="diagram-frame">
           <pre class="mermaid">
 flowchart TD
 
-    A[Copilot 活用ページ&lt;br&gt;全体構成]
+    A[AI秘書の作り方&lt;br&gt;全体構成]
 
-    subgraph B[Microsoft 365 Copilot]
+    subgraph G[生成AI]
         direction TB
-        B1[導入手順&lt;br&gt;PC / iPhone アプリ&lt;br&gt;同期・連携]
-        B2[主な機能&lt;br&gt;画像・ファイル添付&lt;br&gt;Office連携&lt;br&gt;要約・翻訳・スケジュール]
-        B3[使い方の工夫&lt;br&gt;前提付与&lt;br&gt;プロンプト例&lt;br&gt;モード選択]
-        B4[注意点&lt;br&gt;再現性&lt;br&gt;エラー&lt;br&gt;テキスト量制限]
-      B1 --> B2 --> B3 --> B4
+        G1[その1 Microsoft 365 Copilot&lt;br&gt;Office連携・要約・翻訳&lt;br&gt;前提付与で秘書化]
+        G2[その2 Claude&lt;br&gt;論文の検索&lt;br&gt;無料版はトライアル&lt;br&gt;プライバシー設定]
+        G3[その3 GitHub Copilot&lt;br&gt;複数モデルを選択&lt;br&gt;VBAコード生成&lt;br&gt;学習データ設定]
     end
 
-    subgraph C[GitHub Copilot]
+    subgraph V[生成AIの利用方法：VBAで自動化]
         direction TB
-        C1[導入手順&lt;br&gt;GitHubアカウント&lt;br&gt;個人プラン]
-        C2[特徴&lt;br&gt;複数モデル&lt;br&gt;Webチャット&lt;br&gt;VS Code拡張]
-        C3[注意点&lt;br&gt;学習データ設定]
-      C1 --> C2 --> C3
+        V1[VBAの役割&lt;br&gt;Office自動化]
+        V2[Copilotへの依頼例&lt;br&gt;読みやすいVBAコード]
+        V3[PowerPoint自動作成例&lt;br&gt;10枚スライド&lt;br&gt;図形挿入&lt;br&gt;ヘッダー設定]
+        V4[エラー修正&lt;br&gt;メッセージを再入力]
+      V1 --> V2 --> V3 --> V4
     end
 
-    subgraph D[VBAで自動化]
-        direction TB
-        D1[VBAの役割&lt;br&gt;Office自動化]
-        D2[Copilotへの依頼例&lt;br&gt;読みやすいVBAコード]
-        D3[PowerPoint自動作成例&lt;br&gt;10枚スライド&lt;br&gt;図形挿入&lt;br&gt;ヘッダー設定]
-        D4[エラー修正&lt;br&gt;メッセージを再入力]
-      D1 --> D2 --> D3 --> D4
-    end
-
-    A --> B
-    A --> C
-    A --> D
+    A --> G
+    A --> V
+    G -.->|コード生成を依頼| V
 
     classDef root fill:#f6f7ec,stroke:#6f9b57,stroke-width:2px,color:#2f3424;
-    classDef ms fill:#e8eed9,stroke:#6f9b57,stroke-width:1.5px,color:#2f3424;
-    classDef gh fill:#f2e3ea,stroke:#c88aa5,stroke-width:1.5px,color:#3d2f38;
+    classDef ai fill:#e8eed9,stroke:#6f9b57,stroke-width:1.5px,color:#2f3424;
     classDef vba fill:#f6ebc9,stroke:#d8b14b,stroke-width:1.5px,color:#43351f;
 
     class A root;
-    class B,B1,B2,B3,B4 ms;
-    class C,C1,C2,C3 gh;
-    class D,D1,D2,D3,D4 vba;
+    class G,G1,G2,G3 ai;
+    class V,V1,V2,V3,V4 vba;
           </pre>
         </div>
-      </section>
+      </details>
 
       <!-- 1. Microsoft 365 Copilot -->
-      <section class="memo-section">
-        <h2>その1 Microsoft 365 Copilot</h2>
+      <details class="memo-section" id="part1">
+        <summary><h2>その1 Microsoft 365 Copilot</h2></summary>
         <p>
           <strong>Microsoft 365 Personal</strong>を契約すると、<strong>Microsoft 365 Copilot</strong>が利用できます。
         </p>
@@ -176,11 +164,11 @@ flowchart TD
           <li>テキスト量に制限がある。回答が途中で途切れたら「続きをお願いします」と依頼する。省略されることが多ければ「完全版を出力してください」と指示する</li>
           <li>Copilotは<strong>OpenAIのGPTをベースにしていると言われている</strong></li>
         </ul>
-      </section>
+      </details>
 
       <!-- 2. Claude -->
-      <section class="memo-section">
-        <h2>その2 Claude</h2>
+      <details class="memo-section" id="part2">
+        <summary><h2>その2 Claude</h2></summary>
         <p>
           <strong>Claude</strong>は個人でも利用できます（法人利用でなくてもよい）。見た目は<strong>Microsoft 365 Copilot</strong>に近く、チャット機能をCopilotで使っている場合は、その上位互換と考えられます。
         </p>
@@ -240,14 +228,13 @@ flowchart TD
         <h3>注意点</h3>
         <ul class="compact-list">
           <li>Claudeで<strong>何ができるか</strong>に焦点を当てた回答になりやすい。Microsoft Office製品でベストな選択肢が提示されるとは限らない</li>
-          <li>論文の検索結果は、書誌情報（著者・題名・掲載誌・年）が実在するか<strong>必ず原典で確認する</strong></li>
           <li>学習に使われたくない場合は、設定の「<strong>プライバシー</strong>」でオプトアウトできる</li>
         </ul>
-      </section>
+      </details>
 
       <!-- 3. GitHub Copilot -->
-      <section class="memo-section">
-        <h2>その3 GitHub Copilot</h2>
+      <details class="memo-section" id="part3">
+        <summary><h2>その3 GitHub Copilot</h2></summary>
         <p>
           プログラミング経験がない人でも高性能なAIを利用できます。複数のAIモデルを選択して使える点が特徴です。
         </p>
@@ -272,7 +259,7 @@ flowchart TD
           <li><strong>学習データの利用可否設定</strong>を必ず確認する</li>
           <li>自分の入力したプロンプトを学習データとして提供したくない場合は、アカウント設定でオプトアウトする</li>
         </ul>
-      </section>
+      </details>
 
       <section class="memo-section">
         <h2>VBAで自動化する</h2>
