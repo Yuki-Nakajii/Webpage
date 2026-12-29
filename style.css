@@ -182,6 +182,43 @@ main {
   margin-bottom: 3.4rem;
 }
 
+/* 折りたたみ（目次）表示 */
+details.memo-section {
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1rem;
+}
+
+details.memo-section > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+details.memo-section > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.memo-section > summary::after {
+  content: '＋';
+  margin-left: auto;
+  color: var(--muted);
+}
+
+details.memo-section[open] > summary::after {
+  content: '－';
+}
+
+details.memo-section > summary h2 {
+  margin-bottom: 0;
+}
+
+details.memo-section[open] > summary {
+  margin-bottom: 1.15rem;
+}
+
 .memo-section h2 {
   font-family: var(--font-ui);
   font-size: 1.06rem;
